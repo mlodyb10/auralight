@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aura Lights
 
-## Getting Started
+Strona inteligentnego oświetlenia Aura: funkcje, cennik, symulator światła i strona promocyjna z zapisami.
 
-First, run the development server:
+**Na żywo:** https://auralight.vercel.app
+
+## Technologie
+
+Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Lenis, Remotion (wideo), Vercel KV (zapisy)
+
+## Uruchomienie
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Strona działa pod http://localhost:3000. Zapisy na `/promo` potrzebują bazy Vercel KV, czyli zmiennych `KV_REST_API_URL` i `KV_REST_API_TOKEN` w pliku `.env.local`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Gdzie co jest
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Co | Miejsce |
+|---|---|
+| Podstrony (funkcje, cennik, symulator, promo, kontakt) | `app/` |
+| Zapisywanie e-maili z promocji | `app/promo/actions.ts` |
+| Sekcje i elementy strony | `components/` |
+| Krótkie animacje wideo (Remotion) | `remotion/` |
+| Film reklamowy (osobny projekt Remotion) | `remotion-ad/` |
+| Plany i projekty funkcji | `docs/` |
 
-## Learn More
+Film reklamowy:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cd remotion-ad
+npm install
+npm run render
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Gotowy plik trafia do `remotion-ad/out/aura-reel.mp4`.
